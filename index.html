@@ -32,7 +32,7 @@
     .import-btn { background-color: #d69e2e; color: white; border: none; padding: 8px 12px; font-size: 12px; font-weight: bold; border-radius: 6px; cursor: pointer; }
 
     .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; margin-bottom: 15px; min-width: 1300px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 15px; min-width: 1200px; }
     th, td { border: 1px solid #cbd5e0; padding: 6px 4px; text-align: left; font-size: 11px; }
     th { background-color: #2b6cb0; color: white; text-align: center; font-weight: 600; font-size: 11px; }
     tr:nth-child(even) { background-color: #f7fafc; }
@@ -156,13 +156,12 @@
       <thead>
         <tr>
           <th style="width: 3%;">Sr.</th>
-          <th style="width: 12%;">Equipment Details</th>
+          <th style="width: 13%;">Equipment Details</th>
           <th style="width: 10%;">Operator Name</th>
           <th style="width: 6%;">Start</th>
           <th style="width: 6%;">Stop</th>
           <th style="width: 8%;">Break-down</th>
-          <th style="width: 8%;">Company Name</th>
-          <th style="width: 5%;">Rent</th>
+          <th style="width: 12%;">Company</th>
           <th style="width: 5%;">Diesel (L)</th>
           <th style="width: 8%;">Work Area</th>
           <th style="width: 8%;">Work Done (m³)</th>
@@ -176,12 +175,12 @@
       </tbody>
       <tfoot>
         <tr id="volumeTotalRow" style="display:none;">
-          <td colspan="10" style="text-align:right; font-weight:bold;">TOTAL VOLUME:</td>
+          <td colspan="9" style="text-align:right; font-weight:bold;">TOTAL VOLUME:</td>
           <td id="volumeTotalValue" style="font-weight:bold; text-align:center;"></td>
           <td colspan="3"></td>
         </tr>
         <tr id="loadsTotalRow" style="display:none;">
-          <td colspan="11" style="text-align:right; font-weight:bold;">TOTAL LOADS:</td>
+          <td colspan="10" style="text-align:right; font-weight:bold;">TOTAL LOADS:</td>
           <td id="loadsTotalValue" style="font-weight:bold; text-align:center;"></td>
           <td colspan="2"></td>
         </tr>
@@ -208,7 +207,7 @@
   const GOOGLE_CLIENT_ID = "927748590159-fsval8gcnot40mht03msi6t9kvfp6uci.apps.googleusercontent.com";
   const ALLOWED_EMAILS = [
     "muhmdshafee.nbhh@gmail.com",
-    "amjadkhan121413@gmail.com",
+    "chhotelalkumar5688@gmail.com",
     "subhanatb540@gmail.com"
   ];
 
@@ -290,32 +289,33 @@
 
   // Bump this whenever the default equipment list is changed. Saved shared data from an
   // older list version is ignored so it cannot overwrite the new list.
-  const EQUIPMENT_LIST_VERSION = "alhayerwest-2026-12-07";
+  const EQUIPMENT_LIST_VERSION = "alhayerwest-2026-12-11b";
 
   let equipmentList = [
-    { name: "Excavator", plate: "AD 25245", operator: "BALRAJ SINGH JASMER SINGH SANDHU", hasTrips: false },
-    { name: "Excavator", plate: "AD 16288", operator: "BALJINDER SINGH BALDEV SINGH", hasTrips: false },
-    { name: "Excavator", plate: "AD 31811", operator: "KHIRUL ISLAM AMIR ALI", hasTrips: false },
-    { name: "Excavator", plate: "AD 45339", operator: "BALWINDER KUMAR", hasTrips: false },
-    { name: "Excavator", plate: "AD 1030", operator: "KAILASH KUMAR TARSEM LAL", hasTrips: false },
-    { name: "Excavator", plate: "AD 78468", operator: "GURDEEP KUMAR GURDIAL SINGH", hasTrips: false },
-    { name: "Dozer", plate: "31999", operator: "MALIK WAJID", hasTrips: false },
-    { name: "Dozer", plate: "26090", operator: "HASSAN MEHMOOD MUHAMMAD FAZAL", hasTrips: false },
-    { name: "Dozer", plate: "92290", operator: "DALJIT SINGH SARWAN SINGH", hasTrips: false },
-    { name: "Dumper", plate: "90759", operator: "Tahir Khan Makhan Mahmood", hasTrips: true },
-    { name: "Dumper", plate: "75685", operator: "ZAFAR ABBAS GHULAM HUSSAIN", hasTrips: true },
-    { name: "Dumper", plate: "65060", operator: "Sukhbir", hasTrips: true },
-    { name: "Dumper", plate: "62447", operator: "Muhammad moin Nawaz", hasTrips: true },
-    { name: "Roller Compactor", plate: "91252", operator: "QASIM MUNNER MUHAMMED MUNEER", hasTrips: false },
-    { name: "Roller Compactor", plate: "13721", operator: "ISLAM MIR WALI ZAR KHAN", hasTrips: false },
-    { name: "Shovel", plate: "AD 42743", operator: "ZAHIDUL ISLAM MD.NURUL ISLAM", hasTrips: false },
-    { name: "Shovel", plate: "AD 77067", operator: "FAYAZ MUHAMMAD KHAN MUHAMMAD", hasTrips: false },
-    { name: "Shovel", plate: "AD 79920", operator: "DINESH KUMAR VIJAY KUMAR", hasTrips: false },
-    { name: "Shovel", plate: "AD 71333", operator: "SHAHID MUHAMMAD JAFEAR MIAH.", hasTrips: false },
-    { name: "Sixwheel", plate: "94141", operator: "Unassigned", hasTrips: true },
-    { name: "Sixwheel", plate: "67102", operator: "Unassigned", hasTrips: true },
-    { name: "Crane", plate: "AD 18856", operator: "Unassigned", hasTrips: false }
+    { name: "Excavator 1", plate: "AD 25245", operator: "Balraj Singh Jasmer Singh Sandhu", hasTrips: false },
+    { name: "Excavator 2", plate: "AD 16288", operator: "Biljinder Singh", hasTrips: false },
+    { name: "Excavator 3", plate: "AD 31811", operator: "Khirul Islam Amir Ali", hasTrips: false },
+    { name: "Excavator 4", plate: "AD 45339", operator: "Balwinder Kumar", hasTrips: false },
+    { name: "Excavator 5", plate: "AD 1030", operator: "Kailash Kumar Tarsem Lal", hasTrips: false },
+    { name: "Excavator 6", plate: "AD 78468", operator: "Gurdeep Kumar Gurdial Singh", hasTrips: false },
+    { name: "Dozer 1", plate: "31999", operator: "Malik Wajid", hasTrips: false },
+    { name: "Dozer 2", plate: "26090", operator: "Hassan Mehmood Muhammad Fazal", hasTrips: false },
+    { name: "Dozer 3", plate: "92290", operator: "Daljit Singh Sarwan Singh", hasTrips: false },
+    { name: "Dumper 1", plate: "90759", operator: "Tahir Khan Makhan Mahmood", hasTrips: true },
+    { name: "Dumper 2", plate: "75685", operator: "Zafar Abbas Ghulam Hussain", hasTrips: true },
+    { name: "Dumper 3", plate: "65060", operator: "Sukhbir", hasTrips: true },
+    { name: "Dumper 4", plate: "62447", operator: "Muhammad Moin Nawaz", hasTrips: true },
+    { name: "Roller Compactor 1", plate: "91252", operator: "Qasim Muneer", hasTrips: false },
+    { name: "Roller Compactor 2", plate: "13721", operator: "Islam Mir Wali Zar Khan", hasTrips: false },
+    { name: "Shovel 1", plate: "AD 42743", operator: "Zahidul Islam Md. Nurul Islam", hasTrips: false },
+    { name: "Shovel 2", plate: "AD 77067", operator: "Fayaz Muhammad Khan Muhammad", hasTrips: false },
+    { name: "Shovel 3", plate: "AD 79920", operator: "Dinesh Kumar Vijay Kumar", hasTrips: false },
+    { name: "Shovel 4", plate: "AD 71333", operator: "Shahid Muhammad Jafear Miah.", hasTrips: false },
+    { name: "Sixwheel 1", plate: "94141", operator: "Rashidullah", hasTrips: true },
+    { name: "Sixwheel 2", plate: "67102", operator: "Hukomjan", hasTrips: true },
+    { name: "Crane 1", plate: "AD 18856", operator: "Unassigned", hasTrips: false }
   ];
+
 
 
   const tbody = document.getElementById('equipmentTableBody');
@@ -371,7 +371,6 @@
         </div>
       </td>
       <td><input type="text" placeholder="Company" class="company-name" onchange="saveToStorage()"></td>
-      <td><input type="text" placeholder="Rent" class="rent-amount" onchange="saveToStorage()"></td>
       <td><input type="number" placeholder="0" class="diesel-liters" onchange="saveToStorage()"></td>
       <td><input type="text" placeholder="Location" class="work-area" onchange="saveToStorage()"></td>
       <td>${workDoneCell}</td>
@@ -431,7 +430,6 @@
       const tripsInput = row.querySelector('.trips-count');
       map[key] = {
         company: row.querySelector('.company-name').value,
-        rent: row.querySelector('.rent-amount').value,
         startTime: row.querySelector('.start-time').value,
         endTime: row.querySelector('.end-time').value,
         bdStart: row.querySelector('.bd-start').value,
@@ -455,7 +453,6 @@
       if (!data) return;
 
       row.querySelector('.company-name').value = data.company;
-      row.querySelector('.rent-amount').value = data.rent;
       row.querySelector('.start-time').value = data.startTime;
       row.querySelector('.end-time').value = data.endTime;
       row.querySelector('.bd-start').value = data.bdStart;
@@ -566,7 +563,7 @@
     item.operator = newOp.trim() !== "" ? newOp.trim() : item.operator;
 
     // Re-map the snapshot entry to the new key so this row's entered values
-    // (times, company, rent, loads, etc.) aren't lost by the rename.
+    // (times, company, loads, etc.) aren't lost by the rename.
     const newKey = `${item.name}|||${item.plate}`;
     if (snapshot[oldKey] && newKey !== oldKey) {
       snapshot[newKey] = snapshot[oldKey];
@@ -695,7 +692,6 @@
     Array.from(tbody.children).forEach(row => {
       rowsData.push({
         company: row.querySelector('.company-name').value,
-        rent: row.querySelector('.rent-amount').value,
         startTime: row.querySelector('.start-time').value,
         endTime: row.querySelector('.end-time').value,
         bdStart: row.querySelector('.bd-start').value,
@@ -773,7 +769,6 @@
         const row = tbody.children[index];
 
         row.querySelector('.company-name').value = rowData.company || '';
-        row.querySelector('.rent-amount').value = rowData.rent || '';
         row.querySelector('.start-time').value = rowData.startTime || '';
         row.querySelector('.end-time').value = rowData.endTime || '';
         row.querySelector('.bd-start').value = rowData.bdStart || '';
@@ -852,7 +847,6 @@
         bdStart: row.querySelector('.bd-start').value,
         bdEnd: row.querySelector('.bd-end').value,
         company: row.querySelector('.company-name').value,
-        rent: row.querySelector('.rent-amount').value,
         diesel: row.querySelector('.diesel-liters').value,
         workArea: row.querySelector('.work-area').value,
         workDone: row.querySelector('.work-done').value,
