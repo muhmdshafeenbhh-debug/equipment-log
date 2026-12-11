@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>AL SHUWAIB - Daily Equipment Log</title>
+  <title>AL HAYER WEST - Daily Equipment Log</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     body { background-color: #f4f6f9; margin: 0; padding: 12px; color: #333; }
@@ -115,7 +115,7 @@
   <h2>DAILY EQUIPMENT LOG</h2>
   
   <div class="project-card">
-    <div class="title">AL SHUWAIB, AL AIN NORTHERN SECTOR - INFRASTRUCTURE & LANDSCAPING WORKS</div>
+    <div class="title">AL HAYER WEST, AL AIN NORTHERN SECTOR - INFRASTRUCTURE & LANDSCAPING WORKS</div>
     <div class="project-grid">
       <div><strong>Developer:</strong> ALDAR</div>
       <div><strong>Consultant:</strong> CORE ENGINEERING CONSULTANCY</div>
@@ -288,16 +288,28 @@
   }
 
   let equipmentList = [
-    { name: "JCB", plate: "AD 99324", operator: "Amir", hasTrips: false },
-    { name: "Excavator", plate: "AD 66174", operator: "Anakit", hasTrips: false },
-    { name: "Shovel", plate: "AD 53739", operator: "Lakhveer", hasTrips: false },
-    { name: "Dozer", plate: "AD 98262", operator: "Arasad", hasTrips: false },
-    { name: "Six Wheel 1", plate: "AD 70553", operator: "Abudu Dahab", hasTrips: true },
-    { name: "Six Wheel 2", plate: "AD 99358", operator: "Amin", hasTrips: true },
-    { name: "Dump Truck 1", plate: "DXB 54138", operator: "Sarjeet Singh", hasTrips: true },
-    { name: "Dump Truck 2", plate: "AD 56517", operator: "Muhammad Hanif", hasTrips: true },
-    { name: "Dump Truck 3", plate: "AD 57898", operator: "Zaffar Iqbal Khan", hasTrips: true },
-    { name: "Dump Truck 4", plate: "AD 78182", operator: "Musawar Iqbal", hasTrips: true }
+    { name: "Excavator", plate: "AD 25245", operator: "BALRAJ SINGH JASMER SINGH SANDHU", hasTrips: false },
+    { name: "Excavator", plate: "AD 16288", operator: "No Operator", hasTrips: false },
+    { name: "Excavator", plate: "AD 31811", operator: "KHIRUL ISLAM AMIR ALI", hasTrips: false },
+    { name: "Excavator", plate: "AD 45339", operator: "BALWINDER KUMAR", hasTrips: false },
+    { name: "Excavator", plate: "AD 1030", operator: "KAILASH KUMAR TARSEM LAL", hasTrips: false },
+    { name: "Excavator", plate: "AD 78468", operator: "GURDEEP KUMAR GURDIAL SINGH", hasTrips: false },
+    { name: "Dozer", plate: "31999", operator: "MALIK WAJID", hasTrips: false },
+    { name: "Dozer", plate: "26090", operator: "HASSAN MEHMOOD MUHAMMAD FAZAL", hasTrips: false },
+    { name: "Dozer", plate: "92290", operator: "Jatinder singh", hasTrips: false },
+    { name: "Dumper", plate: "90759", operator: "Tahir Khan Makhan Mahmood", hasTrips: true },
+    { name: "Dumper", plate: "75685", operator: "ZAFAR ABBAS GHULAM HUSSAIN", hasTrips: true },
+    { name: "Dumper", plate: "65060", operator: "Sukhbir", hasTrips: true },
+    { name: "Dumper", plate: "62447", operator: "Muhammad moin Nawaz", hasTrips: true },
+    { name: "Roller Compactor", plate: "91252", operator: "Unassigned", hasTrips: false },
+    { name: "Roller Compactor", plate: "13721", operator: "ISLAM MIR WALI ZAR KHAN", hasTrips: false },
+    { name: "Shovel", plate: "AD 42743", operator: "ZAHIDUL ISLAM MD.NURUL ISLAM", hasTrips: false },
+    { name: "Shovel", plate: "AD 77067", operator: "FAYAZ MUHAMMAD KHAN MUHAMMAD", hasTrips: false },
+    { name: "Shovel", plate: "AD 79920", operator: "SUDESH PAL HARMESH LAL", hasTrips: false },
+    { name: "Shovel", plate: "AD 71333", operator: "SHAHID MUHAMMAD JAFEAR MIAH.", hasTrips: false },
+    { name: "Sixwheel", plate: "94141", operator: "Unassigned", hasTrips: true },
+    { name: "Sixwheel", plate: "67102", operator: "Unassigned", hasTrips: true },
+    { name: "Crane", plate: "AD 18856", operator: "VIJENDER SINGH GULZAR SINGH", hasTrips: false }
   ];
 
   const tbody = document.getElementById('equipmentTableBody');
@@ -379,13 +391,13 @@
     tbody.appendChild(row);
   }
 
-  // Six Wheel loaders and Dump Trucks get an automatically computed Work Done value.
+  // Six Wheel loaders and Dump Trucks / Dumpers get an automatically computed Work Done value.
   // Rate is matched by equipment name so it also applies to any newly added
-  // equipment named "Six Wheel ..." or "Dump Truck ...".
+  // equipment named "Six Wheel ...", "Sixwheel ...", "Dump Truck ..." or "Dumper ...".
   function getWorkRate(name) {
     const n = (name || '').toLowerCase();
-    if (n.includes('six wheel')) return 15;
-    if (n.includes('dump truck')) return 20;
+    if (n.includes('six wheel') || n.includes('sixwheel')) return 15;
+    if (n.includes('dump truck') || n.includes('dumper')) return 20;
     return null;
   }
 
