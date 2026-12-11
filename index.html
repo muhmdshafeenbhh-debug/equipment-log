@@ -362,7 +362,7 @@
       <td>
         <span class="operator-label">${item.operator}</span>
       </td>
-      <td><input type="time" class="start-time" onchange="calculateHours(${index}); saveToStorage();"></td>
+      <td><input type="time" class="start-time" value="06:30" onchange="calculateHours(${index}); saveToStorage();"></td>
       <td><input type="time" class="end-time" onchange="calculateHours(${index}); saveToStorage();"></td>
       <td>
         <div style="display: flex; gap: 2px;">
@@ -503,9 +503,9 @@
 
     let grossMinutes = endMin - startMin;
 
-    // Standard shift break: 12:00 PM - 1:30 PM (1.5 hours)
+    // Standard shift: 6:30 AM - 6:00 PM, with a 1 hour break from 12:00 PM - 1:00 PM
     const breakStart = 12 * 60;
-    const breakEnd = 13 * 60 + 30;
+    const breakEnd = 13 * 60;
 
     let standardBreakDeduction = 0;
     const overlapStart = Math.max(startMin, breakStart);
@@ -769,7 +769,7 @@
         const row = tbody.children[index];
 
         row.querySelector('.company-name').value = rowData.company || '';
-        row.querySelector('.start-time').value = rowData.startTime || '';
+        row.querySelector('.start-time').value = rowData.startTime || '06:30';
         row.querySelector('.end-time').value = rowData.endTime || '';
         row.querySelector('.bd-start').value = rowData.bdStart || '';
         row.querySelector('.bd-end').value = rowData.bdEnd || '';
@@ -797,6 +797,7 @@
         }
       });
 
+      Array.from(tbody.children).forEach((r, i) => calculateHours(i)); // refresh hours with the current break rule
       recalcAllWorkDone();
       setSyncStatus("✅ Synced " + new Date().toLocaleTimeString());
       })
